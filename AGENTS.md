@@ -7,6 +7,7 @@ A shareable pack of Ben's design skills. `skills/<name>/SKILL.md` is the only co
 
 ## State (2026-12-01)
 
-- Built by Claude: 18 skills, installer, plugin manifest, README. Installs tested locally against a fake home folder.
-- Not yet on GitHub: Ben creates the public repo `nubidubi09/ben-design-kit` and pushes.
-- No license chosen yet for Ben's own skills.
+- Built by Claude: 18 skills, installer, plugin manifest, README.
+- Live at github.com/nubidubi09/ben-design-kit (public). All three README install lines (curl, npx skills, Claude plugin) tested against the live repo: 18 skills each.
+- Commits use Ben's GitHub no-reply email (set in this repo's git config); GitHub rejects pushes with his private email.
+- Open: no license chosen yet for Ben's own skills. Not tested: Windows, ChatGPT desktop app.
