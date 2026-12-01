@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Source of docs/images/banner-light.png and banner-dark.png (1280x640 at 2x). Add #dark to the URL for the dark one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f3f1ec; --ink:#111; --sub:#333; --muted:#555; --faint:#6f6d68; }
+  :root.dark { --bg:#111110; --ink:#f3f1ec; --sub:#c9c7c0; --muted:#9a9891; --faint:#85837d; }
+  * { margin:0; box-sizing:border-box; }
+  body { width:1280px; height:640px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:"Inter Tight", sans-serif;
+         padding:72px 80px; display:grid; grid-template-columns:1.35fr 1fr; gap:64px; }
+  .mark { font-weight:800; font-size:112px; letter-spacing:-0.05em; line-height:.9; }
+  .sub { font-size:30px; line-height:1.25; margin-top:36px; max-width:560px; color:var(--sub); }
+  .cmd { font-family:"JetBrains Mono", monospace; font-size:19px; margin-top:56px; padding-top:18px; border-top:2px solid var(--ink); display:inline-block; }
+  .cap { font-family:"JetBrains Mono", monospace; font-size:15px; color:var(--muted); margin-bottom:14px; }
+  ol { list-style:none; padding:0; font-family:"JetBrains Mono", monospace; font-size:17px; line-height:1.66; }
+  li { display:flex; gap:16px; color:var(--muted); }
+  li b { color:var(--ink); font-weight:600; }
+  li i { font-style:normal; color:var(--faint); width:26px; }
+</style>
+<script>if (location.hash === '#dark') document.documentElement.classList.add('dark');</script>
+</head>
+<body>
+  <div>
+    <div class="mark">ben-<br>design-kit</div>
+    <div class="sub">The 18 design skills I actually use. For Claude Code, Codex and chat.</div>
+    <div class="cmd">curl -fsSL …/install.sh | bash</div>
+  </div>
+  <div>
+    <div class="cap">ranked by how often I use them</div>
+    <ol>
+      <li><i>01</i><b>frontend-design</b></li><li><i>02</i><b>apple-design</b></li><li><i>03</i><b>ui-ux-pro-max</b></li>
+      <li><i>04</i>de-slopify</li><li><i>05</i>emil-design-eng</li><li><i>06</i>charles-unslop</li>
+      <li><i>07</i>impeccable</li><li><i>08</i>design-taste-frontend</li><li><i>09</i>find-animation-opportunities</li>
+      <li><i>10</i>hickslaw</li><li><i>11</i>eyemovementtest</li><li><i>12</i>mobile-native</li>
+      <li><i>13</i>web-design-guidelines</li><li><i>14</i>staggered-word-reveal</li><li><i>15</i>masked-reveal</li>
+      <li><i>16</i>type-and-color</li><li><i>17</i>ui-details</li><li><i>18</i>motion-and-components</li>
+    </ol>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="Terminal: the one-line install runs and installs 18 skills for Claude Code and Codex">
+  <style>
+    text { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ecebe6; white-space: pre; }
+    .p { fill: #77766f; } .ok { fill: #9fe0a3; } .dim { fill: #9a9891; }
+    .cover { animation: type 10s infinite; }
+    @keyframes type { 0% { transform: translateX(0); animation-timing-function: steps(97, end); } 25%, 100% { transform: translateX(830px); } }
+    .l1 { animation: l1 10s infinite; } @keyframes l1 { 0%, 27% { opacity: 0; } 28%, 100% { opacity: 1; } }
+    .l2 { animation: l2 10s infinite; } @keyframes l2 { 0%, 30% { opacity: 0; } 31%, 100% { opacity: 1; } }
+    .l3 { animation: l3 10s infinite; } @keyframes l3 { 0%, 34% { opacity: 0; } 35%, 100% { opacity: 1; } }
+    .l4 { animation: l4 10s infinite; } @keyframes l4 { 0%, 38% { opacity: 0; } 39%, 100% { opacity: 1; } }
+    .cur { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+  </style>
+  <rect width="900" height="214" rx="10" fill="#111110"/>
+  <circle cx="22" cy="20" r="6" fill="#3a3936"/><circle cx="42" cy="20" r="6" fill="#3a3936"/><circle cx="62" cy="20" r="6" fill="#3a3936"/>
+  <text x="24" y="66"><tspan class="p">$ </tspan>curl -fsSL https://raw.githubusercontent.com/nubidubi09/ben-design-kit/main/install.sh | bash</text>
+  <rect class="cover" x="40" y="50" width="860" height="24" fill="#111110"/>
+  <text x="24" y="98" class="l1"><tspan class="ok">Installed 18 skills</tspan><tspan class="dim"> into ~/.claude/skills</tspan></text>
+  <text x="24" y="122" class="l2"><tspan class="ok">Installed 18 skills</tspan><tspan class="dim"> into ~/.agents/skills</tspan></text>
+  <text x="24" y="146" class="l3">Done. Restart Claude Code / Codex to load them.</text>
+  <g class="l4"><text x="24" y="182"><tspan class="p">$ </tspan></text><rect class="cur" x="42" y="170" width="8" height="16" fill="#ecebe6"/></g>
+</svg>

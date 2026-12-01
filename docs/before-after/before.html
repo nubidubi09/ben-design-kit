@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grind - Coffee for people who work from home</title>
+<style>
+  :root {
+    --bg: #faf6f1;
+    --text: #2b1d14;
+    --muted: #6b5a4e;
+    --accent: #8b4a2b;
+    --accent-dark: #6d3920;
+    --card: #ffffff;
+    --border: #e8ddd2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+
+  .hero { padding: 80px 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: 3rem; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px; }
+  .hero p { font-size: 1.2rem; color: var(--muted); margin-bottom: 32px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { width: 100%; max-width: 360px; height: auto; }
+
+  section { padding: 72px 0; }
+  .section-title { font-size: 2rem; text-align: center; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 48px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .step h3 { margin-bottom: 8px; }
+  .step p { color: var(--muted); }
+
+  .why { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .feature h3 { margin-bottom: 6px; }
+  .feature p { color: var(--muted); }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .plan {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px;
+    display: flex; flex-direction: column;
+  }
+  .plan.featured { border: 2px solid var(--accent); }
+  .plan h3 { font-size: 1.25rem; }
+  .plan .tag { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .price { font-size: 2.25rem; font-weight: 800; margin: 12px 0 4px; }
+  .price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .plan ul { list-style: none; margin: 20px 0 28px; flex-grow: 1; }
+  .plan li { padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .plan .btn { text-align: center; }
+
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .quote { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .quote p { font-style: italic; margin-bottom: 12px; }
+  .quote cite { color: var(--muted); font-style: normal; font-size: 0.9rem; }
+
+  .faq { max-width: 720px; margin: 0 auto; }
+  .faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details p { color: var(--muted); margin-top: 10px; }
+
+  .cta { text-align: center; background: var(--text); color: var(--bg); border-radius: 16px; padding: 64px 24px; }
+  .cta h2 { font-size: 2rem; margin-bottom: 12px; }
+  .cta p { color: #d8c8ba; margin-bottom: 28px; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 800px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 0; }
+    .hero h1 { font-size: 2.25rem; }
+    .hero-art { order: -1; }
+    .hero-art svg { max-width: 220px; }
+    .steps, .features, .plans, .quotes { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav aria-label="Main">
+      <a href="#" class="logo">Grind</a>
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#plans" class="btn">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>Better coffee for your home office.</h1>
+        <p>Freshly roasted beans delivered to your door on your schedule. Made for people who work from home and drink more than one cup before lunch.</p>
+        <div class="hero-actions">
+          <a href="#plans" class="btn">Choose your plan</a>
+          <a href="#how" class="btn btn-outline">How it works</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#f0e4d7"/>
+          <path d="M80 40 q-8 12 0 24 q8 12 0 24" stroke="#c9b3a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M100 34 q-8 12 0 24 q8 12 0 24" stroke="#c9b3a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M120 40 q-8 12 0 24 q8 12 0 24" stroke="#c9b3a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M50 96 h100 v40 a34 34 0 0 1 -34 34 h-32 a34 34 0 0 1 -34 -34 z" fill="#8b4a2b"/>
+          <path d="M150 106 h10 a14 14 0 0 1 0 28 h-12" stroke="#8b4a2b" stroke-width="8" fill="none"/>
+          <ellipse cx="100" cy="96" rx="50" ry="8" fill="#5a2f1b"/>
+          <rect x="40" y="176" width="120" height="6" rx="3" fill="#c9b3a0"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Three steps, then you never run out again.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Tell us your taste</h3>
+          <p>Answer a few quick questions about how you brew and what you like. Takes two minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We roast to order</h3>
+          <p>Your beans are roasted the week they ship, never sitting on a shelf for months.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>It arrives on time</h3>
+          <p>Delivered every one, two or four weeks. Skip, pause or change anytime from your account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <h2 class="section-title">Built for the work-from-home day</h2>
+      <p class="section-sub">Your kitchen is your coffee shop now. It should be a good one.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>Sized for how much you actually drink</h3>
+          <p>Home workers go through more coffee than office workers. Our bag sizes and delivery timing are set around that, so you are not left with an empty jar on a Monday.</p>
+        </div>
+        <div class="feature">
+          <h3>Fits through your letterbox</h3>
+          <p>Flat, letterbox-friendly packaging means no missed deliveries while you are on a call.</p>
+        </div>
+        <div class="feature">
+          <h3>Morning and afternoon blends</h3>
+          <p>A bold roast to start the day and a lower-caffeine option for the 3 pm slump, so you still sleep at night.</p>
+        </div>
+        <div class="feature">
+          <h3>Ground or whole bean</h3>
+          <p>Ground for your machine, French press, AeroPress or pour-over. Or whole bean if you grind your own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="container">
+      <h2 class="section-title">Pick a plan</h2>
+      <p class="section-sub">Free shipping on every plan. Cancel anytime.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Solo</h3>
+          <div class="price">$16 <span>/ delivery</span></div>
+          <p>One person, a few cups a day.</p>
+          <ul>
+            <li>250 g of fresh beans</li>
+            <li>Every 2 or 4 weeks</li>
+            <li>Ground or whole bean</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Choose Solo</a>
+        </div>
+        <div class="plan featured">
+          <div class="tag">Most popular</div>
+          <h3>Full Day</h3>
+          <div class="price">$28 <span>/ delivery</span></div>
+          <p>Morning blend plus afternoon blend.</p>
+          <ul>
+            <li>2 x 250 g of fresh beans</li>
+            <li>Every 1, 2 or 4 weeks</li>
+            <li>Morning and afternoon blends</li>
+            <li>Switch roasts anytime</li>
+          </ul>
+          <a href="#" class="btn">Choose Full Day</a>
+        </div>
+        <div class="plan">
+          <h3>Shared Office</h3>
+          <div class="price">$48 <span>/ delivery</span></div>
+          <p>Two people working from the same home.</p>
+          <ul>
+            <li>1 kg of fresh beans</li>
+            <li>Every 1, 2 or 4 weeks</li>
+            <li>Mix up to 3 roasts</li>
+            <li>Priority delivery</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Choose Shared Office</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">What subscribers say</h2>
+      <p class="section-sub">From kitchen tables and spare rooms everywhere.</p>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>"I used to walk to a cafe just to get out of the house. Now the coffee at home is better and I save the walk for lunch."</p>
+          <cite>Sample review, designer</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"The afternoon blend is the reason I stopped having four espressos after 2 pm."</p>
+          <cite>Sample review, software engineer</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"It just shows up. I have not thought about buying coffee in six months."</p>
+          <cite>Sample review, copywriter</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Questions</h2>
+      <p class="section-sub">Everything you need to know before your first bag.</p>
+      <div class="faq">
+        <details>
+          <summary>Can I pause or skip a delivery?</summary>
+          <p>Yes. Skip, pause or change your delivery date from your account at any time before it ships.</p>
+        </details>
+        <details>
+          <summary>How fresh are the beans?</summary>
+          <p>Every bag is roasted in the same week it ships. The roast date is printed on the bag.</p>
+        </details>
+        <details>
+          <summary>What if I do not like a roast?</summary>
+          <p>Tell us and we will send a different one on your next delivery, free.</p>
+        </details>
+        <details>
+          <summary>Is there a minimum commitment?</summary>
+          <p>No. Cancel anytime with no fees.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <h2>Your next cup starts here.</h2>
+        <p>Get your first bag 50% off. No commitment.</p>
+        <a href="#plans" class="btn">Start my subscription</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Grind Coffee</span>
+    <span>Roasted fresh, delivered to your home office.</span>
+  </div>
+</footer>
+
+</body>
+</html>

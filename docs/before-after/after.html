@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grind: coffee for the days you don’t commute</title>
+<meta name="description" content="Coffee beans by post, sized to the days you work from home.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef0ea;
+  --panel: #f8f9f5;
+  --raised: #e3e7de;
+  --ink: #142019;
+  --ink-2: #4a5750;
+  --ink-3: #5f6b63;
+  --line: rgb(20 32 25 / .12);
+  --line-strong: rgb(20 32 25 / .22);
+  --accent: #c42a2a;
+  --accent-hover: #a82222;
+  --on-accent: #fff;
+  --shadow: 0 1px 2px rgb(20 32 25 / .05), 0 16px 40px rgb(20 32 25 / .08);
+  --display: "DIN Condensed", "Bahnschrift Condensed", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif;
+  --text: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", Roboto, system-ui, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1511;
+    --panel: #161f1a;
+    --raised: #1f2a23;
+    --ink: #e7ece7;
+    --ink-2: #a9b4ac;
+    --ink-3: #8a958d;
+    --line: rgb(231 236 231 / .12);
+    --line-strong: rgb(231 236 231 / .22);
+    --accent: #f0675c;
+    --accent-hover: #f4837a;
+    --on-accent: #0e1511;
+    --shadow: none;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, dl, dd, ol { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: 32px; }
+
+/* Buttons: controls are 8px, panels 16px, the stamp 4px */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 20px; border: 0; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent);
+  font: 500 16px/1 var(--text); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .16s var(--ease), transform .16s var(--ease);
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: scale(.98); }
+.btn-quiet {
+  height: 36px; padding: 0 16px; font-size: 15px;
+  background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-quiet:hover { background: var(--raised); }
+
+/* Nav */
+.nav-inner { display: flex; align-items: center; gap: 32px; height: 64px; }
+.wordmark {
+  font: 600 26px/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+  text-decoration: none; text-box: trim-both cap alphabetic;
+}
+.nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; }
+.nav-links a { color: var(--ink-2); text-decoration: none; transition: color .16s var(--ease); }
+.nav-links a:hover { color: var(--ink); }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 64px; align-items: center;
+  min-height: calc(100dvh - 64px); padding-block: 48px 96px;
+}
+.hero h1 {
+  font: 600 clamp(2.75rem, 6.4vw, 5.75rem)/1 var(--display);
+  text-wrap: balance;
+}
+.lede { margin-top: 24px; max-width: 30rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.hero .btn { margin-top: 32px; }
+
+/* Planner: the moment */
+.planner { background: var(--panel); border-radius: 16px; padding: 28px; box-shadow: var(--shadow); scroll-margin-top: 24px; }
+.planner h2 { font: 500 18px/1.3 var(--text); }
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.day {
+  appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+  display: grid; justify-items: center; gap: 12px; padding: 12px 4px; border-radius: 8px;
+  transition: background-color .16s var(--ease);
+}
+.day:hover { background: var(--raised); }
+.day:active .cups { transform: scale(.97); }
+.day-name { font: 500 14px/1 var(--text); color: var(--ink); }
+.cups { display: flex; flex-direction: column-reverse; gap: 8px; transition: transform .16s var(--ease); }
+.cups i { display: block; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+/* a cup seen from above: rim, then coffee */
+.cups i.on { box-shadow: inset 0 0 0 2.5px var(--ink); background: radial-gradient(circle closest-side, var(--ink) 66%, transparent 70%); }
+.count { font-size: 13px; line-height: 1; color: var(--ink-2); }
+.day.office .day-name, .day.office .count { color: var(--ink-3); }
+.hint { margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+
+.result { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 32px; }
+.amount { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.num { font: 600 64px/1 var(--display); font-variant-numeric: tabular-nums; }
+.every { font: 500 18px/1.2 var(--text); color: var(--ink-2); }
+.detail { margin-top: 8px; max-width: 34ch; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+/* Signature: the roast-date stamp, as printed on every bag */
+.stamp {
+  flex: none; display: inline-block; color: var(--accent);
+  border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: -6px; border-radius: 4px;
+  padding: 12px 14px; transform: rotate(-6deg);
+  font: 600 13px/1 var(--display); text-transform: uppercase; letter-spacing: .08em; text-align: center;
+  text-box: trim-both cap alphabetic;
+}
+.stamp b { display: block; margin-top: 6px; font-size: 24px; font-weight: inherit; letter-spacing: .03em; }
+
+/* Sections */
+.section { padding-block: 112px; }
+.h2 { font: 500 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--text); letter-spacing: -.015em; max-width: 24ch; text-wrap: balance; }
+.body { margin-top: 16px; max-width: 54ch; font-size: 17px; color: var(--ink-2); text-wrap: pretty; }
+
+/* Delivery week */
+.week { list-style: none; padding: 0; margin-top: 56px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 24px; }
+.stop { border-top: 2px solid var(--ink); padding-top: 20px; }
+.stop.rest { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 24px; border-top-color: var(--line-strong); }
+.rest > h3, .rest > p { grid-column: 1 / -1; }
+.date { display: block; font: 600 24px/1 var(--display); font-variant-numeric: tabular-nums; }
+.rest .date { color: var(--ink-3); }
+.stop h3 { margin-top: 16px; font: 500 18px/1.3 var(--text); }
+.stop p { margin-top: 8px; max-width: 28ch; font-size: 15px; color: var(--ink-2); }
+.stop .stamp { margin-top: 24px; }
+
+/* This month's beans */
+.beans { border-top: 1px solid var(--line); }
+.label { font: 500 18px/1.3 var(--text); color: var(--ink-2); }
+.notes { margin-top: 16px; max-width: 15ch; font: 500 clamp(2.5rem, 5.4vw, 4.5rem)/1.04 var(--text); letter-spacing: -.03em; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 880px; margin-top: 48px; }
+.facts dt { font-size: 13px; color: var(--ink-3); }
+.facts dd { margin-top: 4px; font-size: 17px; }
+.beans .body { margin-top: 40px; }
+
+/* Questions: lines up with the planner column above */
+.faq-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; }
+.qs details { border-bottom: 1px solid var(--line); }
+.qs details:first-child { border-top: 1px solid var(--line); }
+.qs summary {
+  display: flex; justify-content: space-between; gap: 16px; padding: 20px 0;
+  font: 500 17px/1.4 var(--text); list-style: none; cursor: pointer;
+}
+.qs summary::-webkit-details-marker { display: none; }
+.qs summary::after { content: "+"; flex: none; font: 400 24px/1 var(--text); color: var(--ink-3); transition: transform .2s var(--ease); }
+.qs details[open] summary::after { transform: rotate(45deg); }
+.qs details p { padding-bottom: 24px; max-width: 52ch; color: var(--ink-2); }
+
+/* Start */
+.start { background: var(--panel); }
+.plan-line { margin-top: 20px; font: 600 clamp(2.5rem, 5vw, 4rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.start .body a { color: var(--ink); text-underline-offset: 3px; }
+.signup { display: grid; gap: 8px; max-width: 540px; margin-top: 48px; }
+.signup label { font: 500 15px/1.3 var(--text); }
+.field { display: flex; flex-wrap: wrap; gap: 8px; }
+.field input {
+  flex: 1 1 240px; height: 48px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  font: 400 16px/1 var(--text);
+}
+.field input:focus-visible { outline-offset: 0; border-color: transparent; }
+.field input[aria-invalid="true"] { border-color: var(--accent); }
+.error { font-size: 14px; color: var(--accent); }
+.help { font-size: 14px; color: var(--ink-3); }
+.done { margin-top: 48px; max-width: 46ch; font: 500 18px/1.5 var(--text); }
+.done:focus { outline: none; }
+
+/* Footer */
+.foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 32px; padding-block: 40px; font-size: 14px; color: var(--ink-3); }
+.foot .wordmark { font-size: 20px; color: var(--ink); }
+.foot p:last-child { margin-left: auto; }
+
+@media (max-width: 960px) {
+  .hero, .faq-inner { grid-template-columns: 1fr; }
+  .hero { min-height: 0; gap: 48px; padding-block: 40px 0; }
+  .faq-inner { gap: 32px; }
+}
+@media (max-width: 767px) {
+  .wrap { padding-inline: 16px; }
+  .nav-links { display: none; }
+  .nav-inner { justify-content: space-between; }
+  .planner { padding: 20px 12px; }
+  .planner h2, .hint, .result { padding-inline: 8px; }
+  .days { gap: 4px; }
+  .cups i { width: 32px; height: 32px; }
+  .result { flex-wrap: wrap; }
+  .num { font-size: 56px; }
+  .section { padding-block: 72px; }
+  .week { grid-template-columns: 1fr; margin-top: 40px; }
+  .stop, .stop.rest { grid-column: auto; display: block; border-top: 0; border-left: 2px solid var(--ink); padding: 0 0 32px 20px; }
+  .stop.rest { border-left-color: var(--line-strong); }
+  .rest .date { display: inline; }
+  .rest .date + .date::before { content: ", "; }
+  .facts { grid-template-columns: 1fr; gap: 16px; }
+  .foot p:last-child { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap nav-inner">
+  <a class="wordmark" href="#top">Grind</a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#delivery">Delivery</a>
+    <a href="#beans">This month</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn-quiet" href="#start">Start my plan</a>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>Coffee for the days you don’t commute.</h1>
+      <p class="lede">Mark your home days and how many cups you drink. We work out the bag size and how often it arrives.</p>
+      <a class="btn" href="#start">Start my plan</a>
+    </div>
+
+    <div class="planner" id="planner">
+      <h2>Your week</h2>
+      <div class="days" role="group" aria-label="Cups per day"></div>
+      <p class="hint">Tap a day to add a cup. After four, it goes back to an office day.</p>
+      <div class="result" aria-live="polite">
+        <div>
+          <p class="amount"><span class="num" data-amount>500 g</span> <span class="every" data-every>every 3 weeks</span></p>
+          <p class="detail" data-detail>About 135 g a week. €20 a delivery, 60 cents a cup.</p>
+        </div>
+        <p class="stamp" data-stamp>Roasted <b data-roast>Thu 3 Dec</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="delivery">
+    <div class="wrap">
+      <h2 class="h2">Roasted Thursday. Through your letterbox Monday.</h2>
+      <p class="body">Beans need a few days to rest after roasting. Ours rest in the post, in a bag flat enough for the letterbox.</p>
+      <ol class="week">
+        <li class="stop">
+          <span class="date" data-date="0">Thu 3</span>
+          <h3>Roasted</h3>
+          <p>Only as much as this week’s plans add up to.</p>
+          <div class="stamp">Roasted <b data-roast>Thu 3 Dec</b></div>
+        </li>
+        <li class="stop">
+          <span class="date" data-date="1">Fri 4</span>
+          <h3>Posted</h3>
+          <p>Sealed in a flat bag with a one-way valve.</p>
+        </li>
+        <li class="stop rest">
+          <span class="date" data-date="2">Sat 5</span>
+          <span class="date" data-date="3">Sun 6</span>
+          <h3>Resting</h3>
+          <p>The beans let off CO₂, so they brew evenly once you open the bag.</p>
+        </li>
+        <li class="stop">
+          <span class="date" data-date="4">Mon 7</span>
+          <h3>Through the letterbox</h3>
+          <p>No doorbell and no signature, so your calls carry on.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section beans" id="beans">
+    <div class="wrap">
+      <h2 class="label">In the December bag</h2>
+      <p class="notes">Red apple, panela and cocoa.</p>
+      <dl class="facts">
+        <div><dt>From</dt><dd>Huila, Colombia</dd></div>
+        <div><dt>Process</dt><dd>Washed Caturra</dd></div>
+        <div><dt>Roast</dt><dd>Medium-light, for filter and AeroPress</dd></div>
+      </dl>
+      <p class="body">A different farm every month. If you’d rather drink the same coffee every week, pick the house espresso when you start.</p>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <div class="wrap faq-inner">
+      <h2 class="h2">Questions</h2>
+      <div class="qs">
+        <details>
+          <summary>What if I’m back in the office more?</summary>
+          <p>Change your days before Wednesday night and Thursday’s roast uses the new amount. Changing costs nothing.</p>
+        </details>
+        <details>
+          <summary>Can you grind the beans for me?</summary>
+          <p>Yes. Pick espresso, AeroPress, filter or French press when you start, and we grind on roast day. Whole beans stay fresh longer, so they are the default.</p>
+        </details>
+        <details>
+          <summary>Can I skip a delivery or pause?</summary>
+          <p>Either, as often as you like, up to Wednesday night before a roast.</p>
+        </details>
+        <details>
+          <summary>What does postage cost?</summary>
+          <p>Nothing, it is in the price: €11 for 250 g, €20 for 500 g, €37 for 1 kg in two bags.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section start" id="start">
+    <div class="wrap">
+      <h2 class="h2">Your plan</h2>
+      <p class="plan-line" data-plan>500 g every 3 weeks, €20</p>
+      <p class="body"><span data-dates>First bag roasted Thu 3 Dec, through your letterbox Mon 7 Dec.</span> <a href="#planner">Change your days</a></p>
+      <form class="signup" novalidate>
+        <label for="email">Email</label>
+        <div class="field">
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error email-help">
+          <button class="btn" type="submit">Start my plan</button>
+        </div>
+        <p class="error" id="email-error" role="alert" hidden></p>
+        <p class="help" id="email-help">We’ll email you a link to add your address and pick a grind.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span class="wordmark">Grind</span>
+  <p>Coffee beans by post, sized to the days you work from home.</p>
+  <p>© 2026 Grind</p>
+</footer>
+
+<script>
+const GRAMS_PER_CUP = 15;
+const PRICE = { 250: 11, 500: 20, 1000: 37 };
+const NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
+const week = [['Mon', 2], ['Tue', 0], ['Wed', 2], ['Thu', 3], ['Fri', 2]];
+const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rise = [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }];
+const ease = 'cubic-bezier(.22, 1, .36, 1)';
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+// Smallest weekly supply that covers what you drink; on a tie the smaller bag wins (fresher).
+function plan(gramsPerWeek) {
+  let best = null;
+  for (const bag of [250, 500, 1000]) for (const weeks of [1, 2, 3, 4]) {
+    const supply = bag / weeks;
+    if (supply >= gramsPerWeek && (!best || supply < best.supply)) best = { bag, weeks, supply };
+  }
+  return best;
+}
+console.assert(plan(135).bag === 500 && plan(135).weeks === 3, 'plan: 135 g');
+console.assert(plan(250).bag === 250 && plan(250).weeks === 1, 'plan: 250 g tie');
+console.assert(plan(300).bag === 1000 && plan(300).weeks === 3, 'plan: 300 g max');
+console.assert(plan(15).bag === 250 && plan(15).weeks === 4, 'plan: 15 g min');
+
+// Roast is every Thursday; a plan made on a Thursday starts the following week.
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const today = new Date();
+const roast = addDays(today, (4 - today.getDay() + 7) % 7 || 7);
+const longDate = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+$$('[data-roast]').forEach(el => el.textContent = longDate(roast));
+$$('[data-date]').forEach(el => el.textContent = addDays(roast, +el.dataset.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' }));
+
+const days = $('.days');
+const cupsText = n => n === 1 ? '1 cup' : n + ' cups';
+const totalCups = () => week.reduce((sum, [, n]) => sum + n, 0);
+
+week.forEach(([name], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'day';
+  b.innerHTML = `<span class="day-name">${name}</span><span class="cups">${'<i></i>'.repeat(4)}</span><span class="count"></span>`;
+  b.addEventListener('click', () => { week[i][1] = (week[i][1] + 1) % 5; render(i); });
+  days.append(b);
+});
+
+function render(changed) {
+  [...days.children].forEach((b, i) => {
+    const [name, n] = week[i];
+    const cups = b.querySelectorAll('i');
+    cups.forEach((c, k) => c.classList.toggle('on', k < n));
+    b.classList.toggle('office', !n);
+    b.querySelector('.count').textContent = n ? cupsText(n) : 'Office';
+    b.setAttribute('aria-label', `${NAMES[name]}: ${n ? cupsText(n) : 'office day'}. ${n === 4 ? 'Press to reset to an office day.' : 'Press to add a cup.'}`);
+    if (i === changed && n && motion) cups[n - 1].animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: ease });
+  });
+
+  const grams = totalCups() * GRAMS_PER_CUP;
+  const p = grams && plan(grams);
+  const amount = !p ? '0 g' : p.bag === 1000 ? '1 kg' : p.bag + ' g';
+  const every = !p ? 'this week' : p.weeks === 1 ? 'every week' : `every ${p.weeks} weeks`;
+  const num = $('[data-amount]');
+  if (num.textContent !== amount && motion && changed !== undefined) num.animate(rise, { duration: 260, easing: ease });
+  num.textContent = amount;
+  $('[data-every]').textContent = every;
+  $('[data-stamp]').style.visibility = p ? 'visible' : 'hidden';
+
+  if (p) {
+    const price = PRICE[p.bag];
+    const cents = Math.round(price / (p.bag / GRAMS_PER_CUP) * 100);
+    $('[data-detail]').textContent = `About ${grams} g a week. €${price} a delivery${p.bag === 1000 ? ' in two 500 g bags' : ''}, ${cents} cents a cup.`;
+    $('[data-plan]').textContent = `${amount} ${every}, €${price}`;
+    $('[data-dates]').textContent = `First bag roasted ${longDate(roast)}, through your letterbox ${longDate(addDays(roast, 4))}.`;
+  } else {
+    $('[data-detail]').textContent = 'Every day is an office day. Tap one to add a cup.';
+    $('[data-plan]').textContent = 'No home days yet';
+    $('[data-dates]').textContent = 'Add a cup to a day in the planner to see your plan.';
+  }
+}
+render();
+
+const form = $('.signup');
+const email = $('#email');
+const error = $('#email-error');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const message = !totalCups() ? 'Add at least one home day in the planner first.'
+    : email.validity.valueMissing ? 'Enter your email so we can send the setup link.'
+    : !email.validity.valid ? 'Check the email address. It needs an @ and a domain, like name@example.com.'
+    : '';
+  error.textContent = message;
+  error.hidden = !message;
+  email.setAttribute('aria-invalid', String(!!message && totalCups() > 0));
+  if (message) return totalCups() ? email.focus() : days.children[0].focus();
+
+  const done = document.createElement('p');
+  done.className = 'done';
+  done.setAttribute('role', 'status');
+  done.tabIndex = -1;
+  done.textContent = `Plan started. Check ${email.value} for the link to add your address.`;
+  form.replaceWith(done);
+  done.focus();
+});
+</script>
+</body>
+</html>
