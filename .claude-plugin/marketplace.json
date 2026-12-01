@@ -1,0 +1,18 @@
+{
+  "name": "ben-design-kit",
+  "owner": {
+    "name": "nubidubi09",
+    "url": "https://github.com/nubidubi09"
+  },
+  "metadata": {
+    "description": "18 design skills: frontend design, Apple HIG, UI/UX, anti-slop, motion, eye-flow and choice audits, and design tips."
+  },
+  "plugins": [
+    {
+      "name": "ben-design-kit",
+      "source": "./",
+      "description": "18 design skills: frontend design, Apple HIG, UI/UX, anti-slop, motion, eye-flow and choice audits, and design tips.",
+      "strict": false
+    }
+  ]
+}
